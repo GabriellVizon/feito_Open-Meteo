@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Previsão do Tempo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>🌤 Previsão do Tempo</h1>
+      <p class="subtitle">Selecione uma cidade para ver o clima atual e a previsão de 5 dias</p>
+    </header>
+
+    <!-- Seletor de cidade -->
+    <div class="busca">
+      <select id="cidadeSelect">
+        <option value="">— Escolha uma cidade —</option>
+        <option value="-23.5489,-46.6388,São Paulo">São Paulo, SP</option>
+        <option value="-22.9068,-43.1729,Rio de Janeiro">Rio de Janeiro, RJ</option>
+        <option value="-22.3592,-49.1535,Bauru">Bauru, SP</option>
+        <option value="-22.5996,-48.5764,Lençóis Paulista">Lençóis Paulista, SP</option>
+        <option value="-15.7797,-47.9297,Brasília">Brasília, DF</option>
+        <option value="-19.9167,-43.9345,Belo Horizonte">Belo Horizonte, MG</option>
+        <option value="-30.0346,-51.2177,Porto Alegre">Porto Alegre, RS</option>
+        <option value="-3.7172,-38.5433,Fortaleza">Fortaleza, CE</option>
+        <option value="-12.9714,-38.5014,Salvador">Salvador, BA</option>
+        <option value="-1.4558,-48.5039,Belém">Belém, PA</option>
+      </select>
+      <button onclick="buscarClima()">Ver clima</button>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading" id="loading" style="display:none">
+      <div class="spinner"></div>
+      <span>Consultando API...</span>
+    </div>
+
+    <!-- Erro -->
+    <div class="erro" id="erro" style="display:none"></div>
+
+    <!-- Clima atual -->
+    <div class="card-atual" id="cardAtual" style="display:none">
+      <div class="atual-left">
+        <div class="cidade-nome" id="nomeCidade"></div>
+        <div class="temp-grande" id="tempAtual"></div>
+        <div class="descricao" id="descricaoAtual"></div>
+      </div>
+      <div class="atual-right">
+        <div class="detalhe">
+          <span class="detalhe-label">Sensação</span>
+          <span class="detalhe-valor" id="sensacao"></span>
+        </div>
+        <div class="detalhe">
+          <span class="detalhe-label">Umidade</span>
+          <span class="detalhe-valor" id="umidade"></span>
+        </div>
+        <div class="detalhe">
+          <span class="detalhe-label">Vento</span>
+          <span class="detalhe-valor" id="vento"></span>
+        </div>
+        <div class="detalhe">
+          <span class="detalhe-label">Precipitação</span>
+          <span class="detalhe-valor" id="chuva"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Previsão 5 dias -->
+    <div class="previsao-titulo" id="tituloPrevisao" style="display:none">
+      Previsão para os próximos 5 dias
+    </div>
+    <div class="previsao-grid" id="previsaoGrid"></div>
+
+    <footer>
+      Dados fornecidos pela API pública <a href="https://open-meteo.com" target="_blank">Open-Meteo</a> · Gratuita e sem chave de API
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
